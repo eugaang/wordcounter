@@ -19,7 +19,7 @@
         }
 
         .container {
-            max-width: 800px;
+            max-width: 1600px;
             margin: 0 auto;
         }
 
@@ -29,6 +29,12 @@
             margin-bottom: 30px;
             font-size: 2rem;
             text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .cards-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
         }
 
         .card {
@@ -93,6 +99,12 @@
             font-size: 14px;
         }
 
+        @media (max-width: 1024px) {
+            .cards-wrapper {
+                grid-template-columns: 1fr;
+            }
+        }
+
         @media (max-width: 600px) {
             .stats {
                 grid-template-columns: repeat(2, 1fr);
@@ -112,24 +124,47 @@
 <body>
     <div class="container">
         <h1>글자수 세기</h1>
-        <div class="card">
-            <textarea id="text-input" placeholder="여기에 텍스트를 입력하세요..."></textarea>
-            <div class="stats">
-                <div class="stat-item">
-                    <div class="stat-label">공백 제외</div>
-                    <div class="stat-value" id="chars-no-space">0</div>
+        <div class="cards-wrapper">
+            <div class="card">
+                <textarea id="text-input-1" placeholder="여기에 텍스트를 입력하세요..."></textarea>
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-label">공백 제외</div>
+                        <div class="stat-value" id="chars-no-space-1">0</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">공백 포함</div>
+                        <div class="stat-value" id="chars-with-space-1">0</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">단어</div>
+                        <div class="stat-value" id="word-count-1">0</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">줄</div>
+                        <div class="stat-value" id="line-count-1">0</div>
+                    </div>
                 </div>
-                <div class="stat-item">
-                    <div class="stat-label">공백 포함</div>
-                    <div class="stat-value" id="chars-with-space">0</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-label">단어</div>
-                    <div class="stat-value" id="word-count">0</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-label">줄</div>
-                    <div class="stat-value" id="line-count">0</div>
+            </div>
+            <div class="card">
+                <textarea id="text-input-2" placeholder="여기에 텍스트를 입력하세요..."></textarea>
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-label">공백 제외</div>
+                        <div class="stat-value" id="chars-no-space-2">0</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">공백 포함</div>
+                        <div class="stat-value" id="chars-with-space-2">0</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">단어</div>
+                        <div class="stat-value" id="word-count-2">0</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">줄</div>
+                        <div class="stat-value" id="line-count-2">0</div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -137,42 +172,48 @@
     </div>
 
     <script>
-        const textInput = document.getElementById('text-input');
-        const charsNoSpace = document.getElementById('chars-no-space');
-        const charsWithSpace = document.getElementById('chars-with-space');
-        const wordCount = document.getElementById('word-count');
-        const lineCount = document.getElementById('line-count');
+        function setupCounter(inputId, noSpaceId, withSpaceId, wordId, lineId) {
+            const textInput = document.getElementById(inputId);
+            const charsNoSpace = document.getElementById(noSpaceId);
+            const charsWithSpace = document.getElementById(withSpaceId);
+            const wordCount = document.getElementById(wordId);
+            const lineCount = document.getElementById(lineId);
 
-        function countStats() {
-            const text = textInput.value;
+            function countStats() {
+                const text = textInput.value;
 
-            // 공백 포함 글자수
-            const withSpace = text.length;
+                // 공백 포함 글자수
+                const withSpace = text.length;
 
-            // 공백 제외 글자수
-            const noSpace = text.replace(/\s/g, '').length;
+                // 공백 제외 글자수
+                const noSpace = text.replace(/\s/g, '').length;
 
-            // 단어 수 (한글, 영어 모두 처리)
-            const words = text.trim() === '' ? 0 : text.trim().split(/\s+/).length;
+                // 단어 수 (한글, 영어 모두 처리)
+                const words = text.trim() === '' ? 0 : text.trim().split(/\s+/).length;
 
-            // 줄 수
-            const lines = text === '' ? 0 : text.split('\n').length;
+                // 줄 수
+                const lines = text === '' ? 0 : text.split('\n').length;
 
-            // 값 업데이트
-            charsNoSpace.textContent = noSpace;
-            charsWithSpace.textContent = withSpace;
-            wordCount.textContent = words;
-            lineCount.textContent = lines;
+                // 값 업데이트
+                charsNoSpace.textContent = noSpace;
+                charsWithSpace.textContent = withSpace;
+                wordCount.textContent = words;
+                lineCount.textContent = lines;
 
-            // 500자 초과 경고 (공백 포함 기준)
-            if (withSpace > 500) {
-                charsWithSpace.classList.add('limit-warning');
-            } else {
-                charsWithSpace.classList.remove('limit-warning');
+                // 500자 초과 경고 (공백 포함 기준)
+                if (withSpace > 500) {
+                    charsWithSpace.classList.add('limit-warning');
+                } else {
+                    charsWithSpace.classList.remove('limit-warning');
+                }
             }
+
+            textInput.addEventListener('input', countStats);
         }
 
-        textInput.addEventListener('input', countStats);
+        // 두 개의 입력창 각각 설정
+        setupCounter('text-input-1', 'chars-no-space-1', 'chars-with-space-1', 'word-count-1', 'line-count-1');
+        setupCounter('text-input-2', 'chars-no-space-2', 'chars-with-space-2', 'word-count-2', 'line-count-2');
     </script>
 </body>
 </html>
